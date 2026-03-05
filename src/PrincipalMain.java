@@ -16,8 +16,12 @@ public class PrincipalMain {
 			
 			System.out.println("Introduce el número de la opción: \n");
 			pintarMenu();
+			//pintar menu es un metodo que tengo abajo del todo para no llenar el principio de SySos
 			opcion = sc.nextLine();
 			String palabra, significado;
+			
+			//le pido al usuario el numero pero lo pido como String, porque los enteros da problemas con el Scanner.
+			//luego paso el String a Entero, con el Integer.parseInt(opcion) y se lo paso al switch
 			switch(Integer.parseInt(opcion)) {
 			
 			case 0:
@@ -25,6 +29,7 @@ public class PrincipalMain {
 				break;
 				
 			case 1:
+				//AÑADIR NUEVA PALABRA Y SIGNIFICADO
 				System.out.println("Introduce la palabra: ");
 				palabra = sc.nextLine();
 				
@@ -36,6 +41,7 @@ public class PrincipalMain {
 				break;
 				
 			case 2:
+				//ELIMINAR PALABRA Y SIG.
 				System.out.println("Introduce la palabra a eliminar: ");
 				palabra = sc.nextLine();
 				
@@ -44,6 +50,7 @@ public class PrincipalMain {
 				break;
 				
 			case 3:
+				//CONSULTAR SIG.
 				System.out.println("Introduce la palabra a consultar: ");
 				palabra = sc.nextLine();
 				
@@ -51,10 +58,11 @@ public class PrincipalMain {
 				break;
 				
 			case 4:
+				//RECIBO EL DICCIONARIO ACTUALIZADO CADA VEZ PARA MOSTRARLO
 				Map<String, String> recibido = dic.devolverLista();
 				
 				for(Map.Entry<String, String> entrada : recibido.entrySet()) {
-					
+					//modo de recorrerlo con HashMap for(tipo de dato(Map) + nombre que le doy a cada uno(entrada) + de donde cojo los valores(recibido.entrySet) )
 					System.out.println(entrada.getKey()+" -> "+entrada.getValue());
 					
 				}
@@ -62,15 +70,18 @@ public class PrincipalMain {
 				break;
 				
 			case 5:
+				//TAMAÑO DEL DICCIONARIO
 				System.out.println("Actualmente hay "+dic.tamDiccionari()+" palabras dentro del diccionario\n");
 				break;
 				
 				
 			}
 		}
+		sc.close();
 		
 	}
 	public static void pintarMenu() {
+		//ME PINTA EL MENU CADA VEZ QUE LO LLAMO. VOID PORQUE NO DEVUELVE NADA; SOLO PINTA
 		System.out.println("1 -> Introducir una palabra y su significado: ");
 		System.out.println("2 -> Eliminar palabra y significado:  ");
 		System.out.println("3 -> Consultar definición de una palabra:  ");
